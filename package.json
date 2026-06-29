@@ -1,0 +1,24 @@
+{
+  "name": "dealhunt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DealHunt full-stack price comparison web app.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n client,server -c blue,green \"npm run dev --workspace client\" \"npm run dev --workspace server\"",
+    "dev:client": "npm run dev --workspace client",
+    "dev:server": "npm run dev --workspace server",
+    "build": "npm run build --workspace client",
+    "start": "npm run start --workspace server",
+    "lint": "npm run lint --workspace client",
+    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\"",
+    "docker:up": "docker compose up --build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.4.2"
+  }
+}
